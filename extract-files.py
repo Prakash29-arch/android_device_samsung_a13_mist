@@ -1,0 +1,117 @@
+#!/usr/bin/env -S PYTHONPATH=../../../tools/extract-utils python3
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: 2026 Langsdorff
+# SPDX-License-Identifier: Apache-2.0
+#
+
+from extract_utils.fixups_blob import (
+    blob_fixup,
+    blob_fixups_user_type,
+)
+from extract_utils.fixups_lib import (
+    lib_fixups,
+    lib_fixups_user_type,
+)
+import os
+import shutil
+import sys
+
+from extract_utils.main import (
+    ExtractUtils,
+    ExtractUtilsModule,
+)
+
+namespace_imports = [
+    'device/samsung/s5e3830-common',
+    'hardware/samsung',
+]
+
+blob_fixups: blob_fixups_user_type = {
+    'vendor/lib/lib_SoundAlive_play_plus_ver400.so': blob_fixup()
+        .add_needed('liblog.so'),
+    'vendor/lib/libsensorlistener.so': blob_fixup()
+        .replace_needed('libsensorndkbridge.so', 'libsensorndkbridge_sec.so'),
+    'vendor/lib64/libcodec2_soft_ac4dec.so': blob_fixup()
+        .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common_sec.so'),
+    'vendor/lib64/libcodec2_soft_eac3dec.so': blob_fixup()
+        .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common_sec.so'),
+    'vendor/lib/soundfx/libaudioeffectoffload.so': blob_fixup()
+        .replace_needed('libtinyalsa.so', 'libtinyalsa_sec.so'),
+    'vendor/lib64/libsensorlistener.so': blob_fixup()
+        .replace_needed('libsensorndkbridge.so', 'libsensorndkbridge_sec.so'),
+    'vendor/lib64/soundfx/libaudioeffectoffload.so': blob_fixup()
+        .replace_needed('libtinyalsa.so', 'libtinyalsa_sec.so'),
+    'vendor/lib64/unihal_android.so': blob_fixup()
+        .replace_needed('libsensorndkbridge.so', 'libsensorndkbridge_sec.so'),
+    ('vendor/lib/libsensorndkbridge_sec.so', 'vendor/lib64/libsensorndkbridge_sec.so'): blob_fixup()
+        .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so'),
+    'vendor/etc/init/android.hardware.security.keymint-service.samsung.rc': blob_fixup()
+        .regex_replace('(?m)keymint-service$', 'keymint-service.samsung'),
+    # drop back mic so camcorder falls back to builtin mic and uses camcorder-dualmic
+    # route call txse output to ap capture for generic-ims and keep oem txse enabled during calls
+    'vendor/etc/mixer_paths.xml': blob_fixup()
+        .regex_replace(
+            '(<ctl name="ABOX MCD_LBEFF_A" value="None" />)',
+            '\\1\n\t<ctl name="ABOX OEM PROCESS" value="1" />',
+        )
+        .regex_replace(
+            '(<path name="route-txse-to-vpcmindai3" />\n\t\t)<path name="route-wdma4-to-vpcmindai0" />',
+            '\\1<path name="route-txse-chmatcher-to-vpcmindai0" />',
+        )
+        .regex_replace(
+            '(<ctl name="ABOX OEM NXP Mode" value="1" />)',
+            '\\1\n\t\t<ctl name="ABOX OEM PROCESS" value="0" />',
+        ),
+    # the camera hal never restores emstune if it dies with a session open
+    'vendor/etc/init/vendor.samsung.hardware.camera.provider-service_64.rc': blob_fixup()
+        .regex_replace('(?m)^(    task_profiles .*)$', '\\1\n    onrestart write /sys/devices/platform/ems/emstune/req_mode 0'),
+    # skip the verify callback logging that reads the X509 struct layout directly
+    'vendor/bin/hw/gpsd': blob_fixup()
+        .binary_regex_replace(b'\x88\x02\x40\xf9\x76\x03\x40\xf9\x00\x01\x40\xf9', b'\x2b\x00\x00\x14\x76\x03\x40\xf9\x00\x01\x40\xf9'),
+}  # fmt: skip
+
+def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_{partition}' if partition == 'vendor' else None
+
+
+def lib_fixup_sec_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_sec' if partition == 'vendor' else None
+
+
+lib_fixups: lib_fixups_user_type = {
+    **lib_fixups,
+    (
+        'libaudioroute',
+        'libsensorndkbridge',
+        'libtinyalsa',
+    ): lib_fixup_sec_suffix,
+    (
+        'libomp',
+    ): lib_fixup_vendor_suffix,
+}
+
+module = ExtractUtilsModule(
+    'a13',
+    'samsung',
+    namespace_imports=namespace_imports,
+    lib_fixups=lib_fixups,
+    blob_fixups=blob_fixups,
+)
+
+# Hand fixed or known good in the A14 vendor tree, the extraction source has the stock copies
+A14_FILES = (
+    'vendor/lib/libsensorndkbridge_sec.so',
+    'vendor/lib64/libsensorndkbridge_sec.so',
+)
+
+if __name__ == '__main__':
+    utils.run()
+    if not any(a in sys.argv for a in ('--regenerate_makefiles', '-r')):
+        for f in A14_FILES:
+            src = os.path.join(root, 'vendor/samsung/a14/proprietary', f)
+            if os.path.isfile(src):
+                shutil.copy2(
+                    src,
+                    os.path.join(root, 'vendor/samsung/a13/proprietary', f),
+                )

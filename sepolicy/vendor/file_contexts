@@ -1,0 +1,2 @@
+/dev/pn547    u:object_r:nfc_device:s0
+/data/vendor/nfc(/.*)?    u:object_r:nxp_nfc_vendor_data_file:s0
