@@ -24,6 +24,7 @@ vendor/lib64/libexynoscamera_plugin_utils.so
 vendor/lib64/libwrappergps.so
 
 # Graphics / Mali
+vendor/lib64/libexynosscaler.so:vendor/lib64/libexynosscaler_sec.so;FIX_SONAME
 
 # Keymint / Gatekeeper / TEE
 vendor/bin/hw/android.hardware.security.keymint-service:vendor/bin/hw/android.hardware.security.keymint-service.samsung
@@ -35,6 +36,8 @@ vendor/tee/00000000-0000-0000-0000-474154454b45
 # Media / Codec2
 
 # Misc
+vendor/lib64/libcsc.so:vendor/lib64/libcsc_sec.so;FIX_SONAME
+vendor/lib64/libhwjpeg.so:vendor/lib64/libhwjpeg_sec.so;FIX_SONAME
 vendor/lib64/libmfb.so
 vendor/lib64/libremosaic_wrapper.so
 
