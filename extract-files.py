@@ -80,6 +80,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libhwjpeg.so', 'libhwjpeg_sec.so'),
     'vendor/lib64/libscaler_hw.unifunc.so': blob_fixup()
         .replace_needed('libcsc.so', 'libcsc_sec.so'),
+    ('vendor/bin/tzdaemon', 'vendor/bin/tzts_daemon'): blob_fixup()
+        .replace_needed('libuuid.so', 'libext2_uuid.so'),
 }  # fmt: skip
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
