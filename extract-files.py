@@ -68,6 +68,15 @@ blob_fixups: blob_fixups_user_type = {
     # the camera hal never restores emstune if it dies with a session open
     'vendor/etc/init/vendor.samsung.hardware.camera.provider-service_64.rc': blob_fixup()
         .regex_replace('(?m)^(    task_profiles .*)$', '\\1\n    onrestart write /sys/devices/platform/ems/emstune/req_mode 0'),
+    # fallback for ro.build.version.oneui is 60100 instead of 0 (3 matches)
+    'vendor/lib64/libsec-ril-impl.so': blob_fixup()
+        .sig_replace('00 A4 2E 91 E1 03 1F 2A', '00 A4 2E 91 81 58 9D 52')
+        .sig_replace('00 A4 2E 91 E1 03 1F 2A', '00 A4 2E 91 81 58 9D 52')
+        .sig_replace('00 A4 2E 91 E1 03 1F 2A', '00 A4 2E 91 81 58 9D 52'),
+    # keep the a13 service groups, there is no cbd 5g or DIAG daemon to restart
+    'vendor/etc/init/vendor.samsung.rilchip.slsi.rc': blob_fixup()
+        .regex_replace('(?m)^(    group radio .*)$', '\\1 oem_2901 drmrpc net_admin')
+        .regex_replace('(?m)^    onrestart restart (cpboot-daemon5g|DIAG-daemon)\n', ''),
     # skip the verify callback logging that reads the X509 struct layout directly
     'vendor/bin/hw/gpsd': blob_fixup()
         .binary_regex_replace(b'\x88\x02\x40\xf9\x76\x03\x40\xf9\x00\x01\x40\xf9', b'\x2b\x00\x00\x14\x76\x03\x40\xf9\x00\x01\x40\xf9'),
