@@ -27,6 +27,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/fstab.s5e3830:$(TARGET_COPY_OUT_RAMDISK)/fstab.s5e3830 \
     $(LOCAL_PATH)/fstab.s5e3830:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.s5e3830
 
+# RIL
+PRODUCT_PACKAGES += \
+    libsec-ril
+
 # Touch, grip and sensorhub firmware, requested before /vendor is mounted
 PRODUCT_COPY_FILES += \
     $(foreach f,abov/a96t396_a13_main.bin sensorhub/shub_nacho_a13.bin tsp_himax/hx83112f_a13.bin tsp_novatek/nt36672_a13_csot.bin tsp_novatek/nt36672_a13_csot_mp.bin tsp_novatek/nt36672_a13_tianma.bin tsp_novatek/nt36672_a13_tianma_mp.bin tsp_ovt/td4375_a13_boe.bin,\
