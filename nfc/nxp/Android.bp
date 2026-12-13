@@ -1,3 +1,11 @@
 soong_namespace {
+}
+
+cc_library_shared {
+    name: "libpn557_fw",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "libpn557_fw.c",
     ],
 }
