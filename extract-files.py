@@ -51,10 +51,17 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/android.hardware.security.keymint-service.samsung.rc': blob_fixup()
         .regex_replace('(?m)keymint-service$', 'keymint-service.samsung'),
     # drop back mic so camcorder falls back to builtin mic and uses camcorder-dualmic
+    # include bluetooth and usb audio policy configurations
     'vendor/etc/audio_policy_configuration.xml': blob_fixup()
         .regex_replace('(?m)^[ \t]*<item>Built-In Back Mic</item>\n', '')
         .regex_replace('(?m)^[ \t]*<devicePort tagName="Built-In Back Mic"[\\s\\S]*?</devicePort>\n', '')
-        .regex_replace(',Built-In Back Mic', ''),
+        .regex_replace(',Built-In Back Mic', '')
+        .regex_replace(
+            '    </modules>',
+            '        <xi:include href="bluetooth_audio_policy_configuration.xml" />\n'
+            '        <xi:include href="usb_audio_policy_configuration.xml" />\n'
+            '    </modules>',
+        ),
     # route call txse output to ap capture for generic-ims and keep oem txse enabled during calls
     'vendor/etc/mixer_paths.xml': blob_fixup()
         .regex_replace(
