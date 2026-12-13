@@ -1,11 +1,17 @@
 # ADSP / Audio
 vendor/etc/mixer_paths.xml
+vendor/firmware/aw882xx_pid_2055b_acf.bin|e0a0cc4168edd7c74a42dbb309fa592e2382ef47
+vendor/firmware/SetMultiCalInfo.bin|c91e9251fd4671ba10cbe3089ae8d5b7b279264b
 
 # Camera
+vendor/firmware/dual_cal_wide_swide.bin|77d8d6ab8e3c5d25cb16de6500e9b45d846a1d68
+vendor/firmware/is_lib.bin|6d8b0f2116b95b872c2028755c6fffa8a7754965
+vendor/firmware/is_rta.bin|015dedd377059e0d399a90eb2bc6e6587aa58cb2
 vendor/firmware/setfile_gc02m2_macro.bin
 vendor/firmware/setfile_hi1336.bin
 vendor/firmware/setfile_hi5022.bin
 vendor/firmware/setfile_hi556.bin
+vendor/firmware/setfile_jn1.bin|5b29e763f7c09df04fcd8bfd3e0959e8db7f9afc
 vendor/firmware/setfile_sc201_macro.bin
 vendor/firmware/tdnr_GC02M2.json
 vendor/firmware/tdnr_HI1336.json
@@ -15,8 +21,10 @@ vendor/firmware/tdnr_S5KJN1.json
 vendor/firmware/tdnr_SC201.json
 vendor/lib/libexynoscamera_plugin_utils.so
 vendor/lib64/hw/camera.s5e3830.so
+vendor/lib64/libexynoscamera3.so|fba6a9049f51a7d92c24727ba7111d7310f6a71f
 vendor/lib64/libexynoscamera_plugin.so
 vendor/lib64/libexynoscamera_plugin_utils.so
+vendor/lib64/libexynoscamera_tdnr_plugin.so|8fa913ddad8d6518cf84fe95971ee7c54a5c315d
 
 # Fingerprint
 
@@ -36,10 +44,13 @@ vendor/lib64/libskeymint10device.so
 vendor/lib64/libskeymint_cli.so
 vendor/lib64/vendor.samsung.hardware.keymint-V2-ndk.so
 vendor/tee/00000000-0000-0000-0000-474154454b45
+vendor/tee/00000000-0000-0000-0000-4b45594d5354|5122b61ef497ea1fb94af3d9fcbd0791ce2b38b6
 
 # Media / Codec2
+vendor/lib64/libsec2lsi_conversion.so|48883d9a023b3771958969b6bffee0c45c7fb106
 
 # Misc
+vendor/etc/floating_feature.xml|1e8476785a7b5842f3bd87e3ce1d30b50c702af9
 vendor/lib64/libcsc.so:vendor/lib64/libcsc_sec.so;FIX_SONAME
 vendor/lib64/libhwjpeg.so:vendor/lib64/libhwjpeg_sec.so;FIX_SONAME
 vendor/lib64/libmfb.so
@@ -75,6 +86,7 @@ vendor/lib64/vendor.samsung.hardware.radio.messaging-V1-ndk.so|23184bdd3a38b864a
 vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so|f89b327cf692da0aba6d4304592b52766b736e24
 
 # Sensors
+vendor/etc/sensors/hals.conf|001a767cb3711f12dc98ffa8ca2ee2be677d8814
 vendor/lib64/libsynaFpSensorTestNwd.so
 vendor/lib64/sensors.inputvirtual.so
 
