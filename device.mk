@@ -5,7 +5,7 @@
 
 LOCAL_PATH := device/samsung/a13
 
-# Fingerprint and NFC blobs are still 32-bit, read by the common tree
+# NFC blob is still 32-bit, read by the common tree
 TARGET_NEEDS_32BIT_ABI := true
 
 # Inherit from the common tree
@@ -16,7 +16,7 @@ $(call soong_config_set,samsungAudioVars,soundbooster_dsp_library,//vendor/samsu
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.samsung32
+    android.hardware.biometrics.fingerprint-service.samsung
 
 # Overlays
 PRODUCT_PACKAGES += \

@@ -5,7 +5,7 @@
 
 DEVICE_PATH := device/samsung/a13
 
-# Fingerprint and NFC blobs are still 32-bit, read by the common tree
+# NFC blob is still 32-bit, read by the common tree
 TARGET_NEEDS_32BIT_ABI := true
 
 # Inherit from the common tree
@@ -53,6 +53,3 @@ TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
 
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab.s5e3830
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-
-# Fingerprint
-$(call soong_config_set_bool,samsungFingerprintVars,use_32bit_hal,true)
