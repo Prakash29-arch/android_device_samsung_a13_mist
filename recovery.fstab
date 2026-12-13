@@ -1,0 +1,28 @@
+# Recovery fstab, Galaxy A13 (SM-A135F / s5e3830)
+# No avb or first_stage_mount flags here, recovery mounts the logical partitions plain.
+# Modelled on the working TWRP tree for this device.
+#<src>                          <mnt_point>   <type>  <mnt_flags and options>                                                                          <fs_mgr_flags>
+
+system                          /system       erofs   ro                                                                                               wait,logical
+system                          /system       ext4    ro                                                                                               wait,logical
+vendor                          /vendor       erofs   ro                                                                                               wait,logical
+vendor                          /vendor       ext4    ro                                                                                               wait,logical
+product                         /product      erofs   ro                                                                                               wait,logical
+product                         /product      ext4    ro                                                                                               wait,logical
+odm                             /odm          erofs   ro                                                                                               wait,logical
+odm                             /odm          ext4    ro                                                                                               wait,logical
+
+/dev/block/by-name/metadata     /metadata     ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check,formattable
+/dev/block/by-name/userdata     /data         f2fs    noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678  wait,check,quota,reservedsize=128M,checkpoint=fs,fscompress,formattable,length=-20480
+/dev/block/by-name/cache        /cache        ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check,formattable
+/dev/block/by-name/efs          /efs          ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check,nofail
+/dev/block/by-name/cpefs        /cpefs        ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check,nofail
+
+/dev/block/by-name/boot         /boot         emmc    defaults  defaults
+/dev/block/by-name/recovery     /recovery     emmc    defaults  defaults
+/dev/block/by-name/dtbo         /dtbo         emmc    defaults  defaults
+/dev/block/by-name/vbmeta       /vbmeta       emmc    defaults  defaults
+/dev/block/by-name/misc         /misc         emmc    defaults  defaults
+
+/devices/platform/13500000.dwmmc2/mmc_host*   auto  auto  defaults  voldmanaged=sdcard:auto
+/devices/platform/13600000.usb*               auto  auto  defaults  voldmanaged=usb:auto

@@ -128,22 +128,29 @@ module = ExtractUtilsModule(
     blob_fixups=blob_fixups,
 )
 
-# Hand fixed or known good in the A14 vendor tree, the extraction source has the stock copies
-A14_FILES = (
+# Hand fixed copies kept in the a13 vendor tree, the extraction source has the stock copies
+KEEP_FILES = (
     'vendor/etc/audio_policy_configuration.xml',
     'vendor/lib/libsensorndkbridge_sec.so',
     'vendor/lib64/libsensorndkbridge_sec.so',
 )
 
 if __name__ == '__main__':
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+    vendor_dir = os.path.join(root, 'vendor/samsung/a13/proprietary')
+    regenerate_only = any(a in sys.argv for a in ('--regenerate_makefiles', '-r'))
+
+    # Save the hand fixed copies before the extraction overwrites them
+    kept = {}
+    if not regenerate_only:
+        for f in KEEP_FILES:
+            path = os.path.join(vendor_dir, f)
+            if os.path.isfile(path):
+                kept[f] = os.path.join(vendor_dir, f + '.keep')
+                shutil.copy2(path, kept[f])
+
     utils = ExtractUtils.device(module)
     utils.run()
-    if not any(a in sys.argv for a in ('--regenerate_makefiles', '-r')):
-        root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-        for f in A14_FILES:
-            src = os.path.join(root, 'vendor/samsung/a14/proprietary', f)
-            if os.path.isfile(src):
-                shutil.copy2(
-                    src,
-                    os.path.join(root, 'vendor/samsung/a13/proprietary', f),
-                )
+
+    for f, saved in kept.items():
+        shutil.move(saved, os.path.join(vendor_dir, f))

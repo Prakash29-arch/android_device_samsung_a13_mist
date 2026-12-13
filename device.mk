@@ -54,3 +54,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.disable.thermalhal.control=1
 
 $(call inherit-product, vendor/samsung/a13/a13-vendor.mk)
+
+# MistOS About phone specs
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/init.mist_props.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.mist_props.rc
