@@ -4,3 +4,6 @@ Thin device tree on top of [s5e3830-common](https://github.com/clangsdorff/andro
 
 - Device: Samsung Galaxy A13 4G (SM-A135F), Exynos 850 (s5e3830)
 - Kernel: [langsdorffkernel-a13](https://github.com/clangsdorff/langsdorffkernel-a13)
+
+**Credits**
+- `exynos1280` ([proprietary_vendor_samsung_m33x](https://github.com/exynos1280/proprietary_vendor_samsung_m33x), Maja Błaszczak) for the 64-bit `libbauthserver` and `libbauthtzcommon` fingerprint blobs (`M336BXXSDGYJ2`)

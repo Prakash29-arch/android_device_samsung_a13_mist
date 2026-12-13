@@ -20,6 +20,10 @@ vendor/lib64/libexynoscamera_plugin_utils.so
 
 # Fingerprint
 
+# Fingerprint - from m33x - M336BXXSDGYJ2
+vendor/lib64/libbauthserver.so|d069b8515390fc6e882cd7dd7c3d8b1a2102c66c
+vendor/lib64/libbauthtzcommon.so|8f968574e117a9a39ce0459de62fd70450789b4c
+
 # GNSS
 vendor/lib64/libwrappergps.so
 
