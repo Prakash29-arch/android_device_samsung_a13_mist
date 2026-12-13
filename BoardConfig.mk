@@ -5,9 +5,6 @@
 
 DEVICE_PATH := device/samsung/a13
 
-# NFC blob is still 32-bit, read by the common tree
-TARGET_NEEDS_32BIT_ABI := true
-
 # Inherit from the common tree
 include device/samsung/s5e3830-common/BoardConfigCommon.mk
 

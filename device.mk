@@ -5,9 +5,6 @@
 
 LOCAL_PATH := device/samsung/a13
 
-# NFC blob is still 32-bit, read by the common tree
-TARGET_NEEDS_32BIT_ABI := true
-
 # Inherit from the common tree
 $(call inherit-product, device/samsung/s5e3830-common/common.mk)
 
@@ -40,20 +37,17 @@ PRODUCT_COPY_FILES += \
         vendor/samsung/a13/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/$(f) \
         vendor/samsung/a13/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/$(f))
 
-# NXP NFC from the A13 stock vendor
+# NFC
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.nxp-samsung \
-    android.hardware.nfc@1.0.vendor \
-    android.hardware.nfc@1.1.vendor \
-    android.hardware.nfc@1.2.vendor \
-    android.hardware.nfc-V1-ndk.vendor \
-    libhardware_legacy.vendor
+    android.hardware.nfc-service.nxp \
+    libpn557_fw
 
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)/nfc/nxp
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/nfc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/com.nxp.mifare.xml
+    $(LOCAL_PATH)/configs/nfc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/com.nxp.mifare.xml \
+    vendor/samsung/a13/proprietary/vendor/etc/nfc/libnfc-nxp_RF.conf:$(TARGET_COPY_OUT_VENDOR)/libnfc-nxp_RF.conf
 
 # keep the thermal hal alive if init fails, the failing step shows up in logcat
 PRODUCT_VENDOR_PROPERTIES += \
