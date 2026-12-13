@@ -27,6 +27,7 @@ vendor/lib64/libexynoscamera_plugin_utils.so
 vendor/lib64/libexynoscamera_tdnr_plugin.so|8fa913ddad8d6518cf84fe95971ee7c54a5c315d
 
 # Fingerprint
+vendor/etc/init/init.fingerprint.rc|bce99ff778d1e6fb46d8a4abde26c9196ef57a3b
 
 # Fingerprint - from m33x - M336BXXSDGYJ2
 vendor/lib64/libbauthserver.so|d069b8515390fc6e882cd7dd7c3d8b1a2102c66c
@@ -51,6 +52,8 @@ vendor/lib64/libsec2lsi_conversion.so|48883d9a023b3771958969b6bffee0c45c7fb106
 
 # Misc
 vendor/etc/floating_feature.xml|1e8476785a7b5842f3bd87e3ce1d30b50c702af9
+vendor/etc/init/init.s5e3830.rc|b38454a371d8c8538c8f22f86f859a589bfb1f88
+vendor/etc/ueventd.rc|db30b721e8be8957857235495b8a48e5fdef1290
 vendor/lib64/libcsc.so:vendor/lib64/libcsc_sec.so;FIX_SONAME
 vendor/lib64/libhwjpeg.so:vendor/lib64/libhwjpeg_sec.so;FIX_SONAME
 vendor/lib64/libmfb.so
@@ -92,6 +95,7 @@ vendor/lib64/sensors.inputvirtual.so
 
 # Wi-Fi
 vendor/etc/init/android.hardware.security.keymint-service.rc:vendor/etc/init/android.hardware.security.keymint-service.samsung.rc
+vendor/etc/init/wifi.rc|7d840a35c8419af588508992e6d2a4b883bb5d0e
 vendor/etc/wifi/hydra_config.sdb:vendor/firmware/wifi/hydra_config.sdb
 vendor/etc/wifi/mx140.bin:vendor/firmware/wifi/mx140.bin
 vendor/etc/wifi/mx140/build_id.txt:vendor/firmware/wifi/mx140/build_id.txt
@@ -129,6 +133,7 @@ vendor/etc/wifi/platform.txt:vendor/firmware/wifi/platform.txt
 vendor/etc/wifi/slsi_reg_database.bin:vendor/firmware/wifi/slsi_reg_database.bin
 
 # A13
+vendor/etc/init/init.nfc.samsung.rc|3b67217b08e9618841f8f8cab27dd92970892dd1
 vendor/etc/libnfc-nxp.conf
 vendor/etc/nfc/libnfc-nxp_RF.conf
 vendor/tee/00000000-0000-0000-0000-46494e474552
