@@ -39,13 +39,6 @@ TARGET_KERNEL_SOURCE := kernel/samsung/a13
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 
-# Recovery is a self-contained boot v2 image: nothing is loaded from the boot ramdisk,
-# so it needs its own trimmed module set (camera, GPU, audio, modem, Wi-Fi, HID dropped).
-# vendor/lineage kernel.mk takes bare module names in RECOVERY_KERNEL_MODULES (same as
-# BOOT_KERNEL_MODULES) and the load order in BOARD_RECOVERY_KERNEL_MODULES_LOAD.
-BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
-RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_KERNEL_MODULES_LOAD)
-
 BOARD_SUPER_PARTITION_SIZE := 6308233216
 BOARD_GROUP_BASIC_SIZE := 6304038912
 BOARD_GROUP_BASIC_PARTITION_LIST := system vendor product odm
@@ -55,5 +48,8 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor/vendor_dlkm
 TARGET_OTA_ASSERT_DEVICE := a13
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
 
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab.s5e3830
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
+# VINTF
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
