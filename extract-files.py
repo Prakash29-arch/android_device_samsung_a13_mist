@@ -29,6 +29,32 @@ namespace_imports = [
     'hardware/samsung_slsi-linaro/graphics',
 ]
 
+import re
+
+
+def inline_mixer_gains(ctx, file, file_path, *args, **kwargs):
+    # AOSP audio_route ignores <include>, so mixer_gains.xml was never loaded and
+    # every gain-* path (earpiece DAC gain, mic ADC gain) was missing.
+    # Paste the gains file in place of the <include> line instead.
+    cands = [
+        os.path.join(os.path.dirname(file_path), 'mixer_gains.xml'),
+        os.path.join(os.path.dirname(__file__), '..', '..', '..', 'vendor', 'samsung',
+                     'a13', 'proprietary', 'vendor', 'etc', 'mixer_gains.xml'),
+    ]
+    gains_path = next((c for c in cands if os.path.exists(c)), None)
+    if gains_path is None:
+        raise FileNotFoundError('mixer_gains.xml not found next to mixer_paths.xml')
+    with open(gains_path, encoding='utf-8') as f:
+        gains = f.read()
+    body = re.search(r'<mixer>\s*(.*)</mixer>', gains, re.S).group(1).rstrip() + '\n'
+    with open(file_path, encoding='utf-8') as f:
+        paths = f.read()
+    inc = '<include name="/vendor/etc/mixer_gains.xml" />'
+    paths = paths.replace('\t' + inc + '\n', body).replace(inc, body)
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write(paths)
+
+
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib/lib_SoundAlive_play_plus_ver400.so': blob_fixup()
         .add_needed('liblog.so'),
@@ -92,7 +118,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             '(<ctl name="ABOX OEM NXP Mode" value="1" />)',
             '\\1\n\t\t<ctl name="ABOX OEM PROCESS" value="0" />',
-        ),
+        )
+        .call(inline_mixer_gains),
     # the camera hal never restores emstune if it dies with a session open
     'vendor/etc/init/vendor.samsung.hardware.camera.provider-service_64.rc': blob_fixup()
         .regex_replace('(?m)^(    task_profiles .*)$', '\\1\n    onrestart write /sys/devices/platform/ems/emstune/req_mode 0'),
