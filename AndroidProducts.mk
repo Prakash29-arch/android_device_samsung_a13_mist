@@ -4,9 +4,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/a13nsxx.mk
-
-COMMON_LUNCH_CHOICES := \
-    a13nsxx-user \
-    a13nsxx-userdebug \
-    a13nsxx-eng
+    $(LOCAL_DIR)/custom_a13.mk

@@ -22,7 +22,9 @@ BOARD_MKBOOTIMG_ARGS := --header_version 2 \
     --os_version 14.0.0 --os_patch_level 2026-02
 BOARD_BOOTIMAGE_PARTITION_SIZE := 46137344
 
-# Only built because the ota package needs one, it has no modules since they do not fit with lz4
+# Only built because the ota package needs one, xz fits alongside the kernel
+BOARD_RAMDISK_USE_LZ4 := false
+BOARD_RAMDISK_USE_XZ := true
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 55574528
 # sboot verifies the recovery footer like stock, vbmeta flags 3 skip the key check
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
@@ -38,6 +40,9 @@ TARGET_KERNEL_SOURCE := kernel/samsung/a13
 # No vendor_boot or vendor_dlkm, first stage init loads every module from the boot ramdisk
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+
+# Recovery loads the smaller module list from modules.load.recovery, same order as in modules.load
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
 
 BOARD_SUPER_PARTITION_SIZE := 6308233216
 BOARD_GROUP_BASIC_SIZE := 6304038912
