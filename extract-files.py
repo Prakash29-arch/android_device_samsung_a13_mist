@@ -52,33 +52,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('(?m)keymint-service$', 'keymint-service.samsung'),
     # drop back mic so camcorder falls back to builtin mic and uses camcorder-dualmic
     # include bluetooth and usb audio policy configurations
-    'vendor/etc/audio_policy_configuration.xml': blob_fixup()
-        .regex_replace('(?m)^[ \t]*<item>Built-In Back Mic</item>\n', '')
-        .regex_replace('(?m)^[ \t]*<devicePort tagName="Built-In Back Mic"[\\s\\S]*?</devicePort>\n', '')
-        .regex_replace(',Built-In Back Mic', '')
-        .regex_replace(
-            '(?m)^([ \\t]*)(<devicePort tagName="Bt Sco All" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET">)',
-            '\\1<devicePort tagName="Bt Sco" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO">\\n'
-            '\\1    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />\\n'
-            '\\1</devicePort>\\n'
-            '\\1\\2',
-        )
-        .regex_replace(
-            '(?m)^([ \\t]*<route type="mix" sink=")(Bt Sco All" sources="primary-out,fast" />)',
-            '\\1Bt Sco" sources="primary-out,fast" />\\n\\1\\2\\n\\1Bt Sco Carkit" sources="primary-out,fast" />',
-        )
-        .regex_replace(
-            '(?m)^([ \\t]*<devicePort tagName="Aux Device Out")',
-            '                <devicePort tagName="Bt Sco Carkit" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT">\\n'
-            '                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />\\n'
-            '                </devicePort>\\n\\1',
-        )
-        .regex_replace(
-            '    </modules>',
-            '        <xi:include href="bluetooth_audio_policy_configuration.xml" />\n'
-            '        <xi:include href="usb_audio_policy_configuration.xml" />\n'
-            '    </modules>',
-        ),
     # route call txse output to ap capture for generic-ims and keep oem txse enabled during calls
     'vendor/etc/mixer_paths.xml': blob_fixup()
         .regex_replace(
@@ -154,7 +127,6 @@ module = ExtractUtilsModule(
 
 # Hand fixed or known good in the A14 vendor tree, the extraction source has the stock copies
 A14_FILES = (
-    'vendor/etc/audio_policy_configuration.xml',
     'vendor/lib/libsensorndkbridge_sec.so',
     'vendor/lib64/libsensorndkbridge_sec.so',
 )
