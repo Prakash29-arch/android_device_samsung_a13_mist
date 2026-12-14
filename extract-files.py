@@ -67,6 +67,8 @@ blob_fixups: blob_fixups_user_type = {
             '\\1\n\t\t<ctl name="ABOX OEM PROCESS" value="0" />',
         ),
     # the camera hal never restores emstune if it dies with a session open
+    'vendor/bin/hw/vendor.samsung.hardware.camera.provider-service_64': blob_fixup()
+        .add_needed('libcamera_provider_shim.s5e3830.so'),
     'vendor/etc/init/vendor.samsung.hardware.camera.provider-service_64.rc': blob_fixup()
         .regex_replace('(?m)^(    task_profiles .*)$', '\\1\n    onrestart write /sys/devices/platform/ems/emstune/req_mode 0'),
     # fallback for ro.build.version.oneui is 60100 instead of 0 (3 matches)
