@@ -22,7 +22,9 @@ BOARD_MKBOOTIMG_ARGS := --header_version 2 \
     --os_version 14.0.0 --os_patch_level 2026-02
 BOARD_BOOTIMAGE_PARTITION_SIZE := 46137344
 
-# Only built because the ota package needs one, it has no modules since they do not fit with lz4
+# Only built because the ota package needs one, xz fits alongside the kernel
+BOARD_RAMDISK_USE_LZ4 := false
+BOARD_RAMDISK_USE_XZ := true
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 55574528
 # sboot verifies the recovery footer like stock, vbmeta flags 3 skip the key check
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
