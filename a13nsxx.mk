@@ -28,17 +28,8 @@ PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="a13nsxx-user 17 CP2A.260605.016 A135FXXSEEZB2 release-keys" \
-    BuildFingerprint=samsung/a13nsxx/a13:14/UP1A.231005.007/A135FXXSEEZB2:user/release-keys \
-    DeviceProduct=a13nsxx
-    SystemBrand=samsung \
-    SystemDevice=a13 \
-    SystemManufacturer=samsung \
-    SystemModel="SM-A135F" \
-    SystemName=a13nsxx \
-    VendorName=a13nsxx \
-    ProductName=a13nsxx \
-    SystemExtName=a13nsxx
-
+    BuildFingerprint=samsung/a13nsxx/a13:17/UP1A.231005.007/A135FXXSEEZB2:user/release-keys 
+    
 
 # Disable window blurs by default to avoid SystemUI/BlurChoreographer stalls on a13
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
