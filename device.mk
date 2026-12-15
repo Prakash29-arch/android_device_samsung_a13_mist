@@ -20,7 +20,8 @@ PRODUCT_PACKAGES += \
     FrameworkResOverlayA13
 
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    $(LOCAL_PATH)/nfc/nxp
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/fstab.s5e3830:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.s5e3830 \
@@ -41,9 +42,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.nxp \
     libpn557_fw
-
-PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)/nfc/nxp
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/nfc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/com.nxp.mifare.xml \
