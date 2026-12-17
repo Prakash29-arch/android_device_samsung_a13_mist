@@ -44,6 +44,9 @@ TARGET_KERNEL_SOURCE := kernel/samsung/a13
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/kernel/modules/modules.load))
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 
+# Recovery loads the smaller module list from modules.load.recovery, same order as in modules.load
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/kernel/modules/modules.load.recovery))
+
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 46137344
 # Only built because the ota package needs one, xz fits alongside the kernel
@@ -55,7 +58,7 @@ BOARD_RAMDISK_USE_XZ := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/init/fstab/fstab.s5e3830
 
 # Releasetools
-TARGET_OTA_ASSERT_DEVICE := a13,a14
+TARGET_OTA_ASSERT_DEVICE := a13
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
 
 # SELinux

@@ -128,8 +128,8 @@ module = ExtractUtilsModule(
     blob_fixups=blob_fixups,
 )
 
-# Hand fixed or known good in the A14 vendor tree, the extraction source has the stock copies
-A14_FILES = (
+# Hand fixed libs, the extraction source has the stock copies, so keep the current ones
+KEEP_FILES = (
     'vendor/lib/libsensorndkbridge_sec.so',
     'vendor/lib64/libsensorndkbridge_sec.so',
 )
@@ -138,17 +138,21 @@ if __name__ == '__main__':
     utils = ExtractUtils.device_with_common(
         module, 's5e3830-common', module.vendor
     )
-    utils.run()
     root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+    kept = {}
+    for f in KEEP_FILES:
+        src = os.path.join(root, 'vendor/samsung/a13/proprietary', f)
+        if os.path.isfile(src):
+            with open(src, 'rb') as fh:
+                kept[f] = fh.read()
+    utils.run()
     for f in ('Android.mk', 'BoardConfigVendor.mk'):
         p = os.path.join(root, 'vendor/samsung/a13', f)
         if os.path.isfile(p):
             os.remove(p)
     if not any(a in sys.argv for a in ('--regenerate_makefiles', '-r')):
-        for f in A14_FILES:
-            src = os.path.join(root, 'vendor/samsung/a14/proprietary', f)
-            if os.path.isfile(src):
-                shutil.copy2(
-                    src,
-                    os.path.join(root, 'vendor/samsung/a13/proprietary', f),
-                )
+        for f, data in kept.items():
+            dst = os.path.join(root, 'vendor/samsung/a13/proprietary', f)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(dst, 'wb') as fh:
+                fh.write(data)

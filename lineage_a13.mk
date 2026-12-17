@@ -42,13 +42,20 @@ PRODUCT_NAME := lineage_a13
 PRODUCT_DEVICE := a13
 PRODUCT_SYSTEM_DEVICE := a13
 
-# The A13 port keeps the A14 identity
-PRODUCT_MODEL := SM-A145F
-PRODUCT_SYSTEM_NAME := a14nsxx
-PRODUCT_SYSTEM_MODEL := SM-A145F
+# Galaxy A13 4G (SM-A135F) identity, names as on the stock firmware
+PRODUCT_MODEL := SM-A135F
+PRODUCT_SYSTEM_MODEL := SM-A135F
+
+PRODUCT_SYSTEM_NAME := a13nsxx
+PRODUCT_SYSTEM_EXT_NAME := a13nsxx
+PRODUCT_PRODUCT_NAME := a13nsxx
+PRODUCT_VENDOR_NAME := a13nsxx
+PRODUCT_ODM_NAME := a13nsxx
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="a14nsxx-user 15 AP3A.240905.015.A2 A145FXXSEDZF2 release-keys" \
-    BuildFingerprint=samsung/a14nsxx/a14:15/AP3A.240905.015.A2/A145FXXSEDZF2:user/release-keys \
-    DeviceProduct=a14nsxx \
-    SystemName=a14nsxx
+    BuildDesc="a13nsxx-user 17 CP2A.260605.016 A135FXXSEEZB2 release-keys" \
+    BuildFingerprint=samsung/a13nsxx/a13:17/CP2A.260605.016/A135FXXSEEZB2:user/release-keys
+
+# MistOS About phone specs (ro.mist.*), set from init because make cannot carry spaces in values
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/init/init.mist_props.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.mist_props.rc

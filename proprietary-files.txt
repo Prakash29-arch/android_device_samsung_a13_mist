@@ -69,7 +69,7 @@ vendor/lib64/libtinyalsa.so:vendor/lib64/libtinyalsa_sec.so;FIX_SONAME
 # RIL
 vendor/lib/libsecril-client.so
 
-# RIL - from a14 - A145FXXS8CXJ2
+# RIL - pinned, taken from a different stock firmware than the rest
 vendor/bin/hw/rild;DISABLE_DEPS|006374bbdd818b1d6ee83617ddabbf4073974e0e
 vendor/etc/init/vendor.samsung.rilchip.slsi.rc|95aa52333814b340e5064eae3a9bd5cb8a96a3ff|03089506392a76a2113f1656bd65998d8059d9f4
 vendor/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude.slsi.xml|c3f8ea3f6228f2d572081b0c0ae29a251de4350b
