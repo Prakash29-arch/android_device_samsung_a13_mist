@@ -72,15 +72,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcamera_provider_shim.s5e3830.so'),
     'vendor/etc/init/vendor.samsung.hardware.camera.provider-service_64.rc': blob_fixup()
         .regex_replace('(?m)^(    task_profiles .*)$', '\\1\n    onrestart write /sys/devices/platform/ems/emstune/req_mode 0'),
-    # fallback for ro.build.version.oneui is 60100 instead of 0 (3 matches)
     'vendor/lib64/libsec-ril-impl.so': blob_fixup()
-        .sig_replace('00 A4 2E 91 E1 03 1F 2A', '00 A4 2E 91 81 58 9D 52')
-        .sig_replace('00 A4 2E 91 E1 03 1F 2A', '00 A4 2E 91 81 58 9D 52')
-        .sig_replace('00 A4 2E 91 E1 03 1F 2A', '00 A4 2E 91 81 58 9D 52'),
-    # keep the a13 service groups, there is no cbd 5g or DIAG daemon to restart
-    'vendor/etc/init/vendor.samsung.rilchip.slsi.rc': blob_fixup()
-        .regex_replace('(?m)^(    group radio .*)$', '\\1 oem_2901 drmrpc net_admin')
-        .regex_replace('(?m)^    onrestart restart (cpboot-daemon5g|DIAG-daemon)\n', ''),
+        .replace_needed('libril_sem.so', 'libril-samsung.so'),
     # skip the verify callback logging that reads the X509 struct layout directly
     'vendor/bin/hw/gpsd': blob_fixup()
         .binary_regex_replace(b'\x88\x02\x40\xf9\x76\x03\x40\xf9\x00\x01\x40\xf9', b'\x2b\x00\x00\x14\x76\x03\x40\xf9\x00\x01\x40\xf9'),
@@ -128,8 +121,8 @@ module = ExtractUtilsModule(
     blob_fixups=blob_fixups,
 )
 
-# Hand fixed libs, the extraction source has the stock copies, so keep the current ones
-KEEP_FILES = (
+# Hand fixed or known good in the A14 vendor tree, the extraction source has the stock copies
+A14_FILES = (
     'vendor/lib/libsensorndkbridge_sec.so',
     'vendor/lib64/libsensorndkbridge_sec.so',
 )
@@ -138,21 +131,17 @@ if __name__ == '__main__':
     utils = ExtractUtils.device_with_common(
         module, 's5e3830-common', module.vendor
     )
-    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-    kept = {}
-    for f in KEEP_FILES:
-        src = os.path.join(root, 'vendor/samsung/a13/proprietary', f)
-        if os.path.isfile(src):
-            with open(src, 'rb') as fh:
-                kept[f] = fh.read()
     utils.run()
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
     for f in ('Android.mk', 'BoardConfigVendor.mk'):
         p = os.path.join(root, 'vendor/samsung/a13', f)
         if os.path.isfile(p):
             os.remove(p)
     if not any(a in sys.argv for a in ('--regenerate_makefiles', '-r')):
-        for f, data in kept.items():
-            dst = os.path.join(root, 'vendor/samsung/a13/proprietary', f)
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            with open(dst, 'wb') as fh:
-                fh.write(data)
+        for f in A14_FILES:
+            src = os.path.join(root, 'vendor/samsung/a14/proprietary', f)
+            if os.path.isfile(src):
+                shutil.copy2(
+                    src,
+                    os.path.join(root, 'vendor/samsung/a13/proprietary', f),
+                )
