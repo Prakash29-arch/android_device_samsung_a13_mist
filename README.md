@@ -7,3 +7,4 @@ Thin device tree on top of [s5e3830-common](https://github.com/clangsdorff/andro
 
 **Credits**
 - `exynos1280` ([proprietary_vendor_samsung_m33x](https://github.com/exynos1280/proprietary_vendor_samsung_m33x), Maja Błaszczak) for the 64-bit `libbauthserver` and `libbauthtzcommon` fingerprint blobs (`M336BXXSDGYJ2`)
+- LineageOS (`samsungexynos850`) for `android_device_samsung_a21s-common` (radio HAL blob list and `libsec-ril-impl` fixup)
