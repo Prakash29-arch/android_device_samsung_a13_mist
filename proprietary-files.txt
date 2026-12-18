@@ -69,7 +69,11 @@ vendor/lib64/libtinyalsa.so:vendor/lib64/libtinyalsa_sec.so;FIX_SONAME
 # RIL
 vendor/lib/libsecril-client.so
 
+<<<<<<< HEAD
 # RIL - pinned, taken from a different stock firmware than the rest
+=======
+# RIL - from a14 - A145FXXS8CXJ2
+>>>>>>> 1d5400208d2f7ffe9676c64cb5295da4143c64e8
 vendor/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude.slsi.xml|c3f8ea3f6228f2d572081b0c0ae29a251de4350b
 vendor/lib64/libVendorSemDataProps.so|baf149dc44f26dd9013dcb2115c0b8f1ecc0fe5a
 vendor/lib64/libVendorSemTelephonyProps.so|1eea2a9e7f09457a7f45e0018ba9fcda77fc2814
