@@ -14,8 +14,6 @@ from extract_utils.fixups_lib import (
     lib_fixups_user_type,
 )
 import os
-import shutil
-import sys
 
 from extract_utils.main import (
     ExtractUtils,
@@ -121,12 +119,6 @@ module = ExtractUtilsModule(
     blob_fixups=blob_fixups,
 )
 
-# Hand fixed or known good in the A14 vendor tree, the extraction source has the stock copies
-A14_FILES = (
-    'vendor/lib/libsensorndkbridge_sec.so',
-    'vendor/lib64/libsensorndkbridge_sec.so',
-)
-
 if __name__ == '__main__':
     utils = ExtractUtils.device_with_common(
         module, 's5e3830-common', module.vendor
@@ -137,11 +129,3 @@ if __name__ == '__main__':
         p = os.path.join(root, 'vendor/samsung/a13', f)
         if os.path.isfile(p):
             os.remove(p)
-    if not any(a in sys.argv for a in ('--regenerate_makefiles', '-r')):
-        for f in A14_FILES:
-            src = os.path.join(root, 'vendor/samsung/a14/proprietary', f)
-            if os.path.isfile(src):
-                shutil.copy2(
-                    src,
-                    os.path.join(root, 'vendor/samsung/a13/proprietary', f),
-                )
