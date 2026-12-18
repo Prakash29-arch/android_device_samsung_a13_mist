@@ -10,7 +10,6 @@ $(call inherit-product, device/samsung/s5e3830-common/common.mk)
 $(call inherit-product, device/samsung/s5e3830-common/products/legacy_boot.mk)
 $(call inherit-product, device/samsung/s5e3830-common/products/radio_hal.mk)
 
-
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH)
 

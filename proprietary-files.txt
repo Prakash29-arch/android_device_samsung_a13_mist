@@ -69,11 +69,11 @@ vendor/lib64/libtinyalsa.so:vendor/lib64/libtinyalsa_sec.so;FIX_SONAME
 # RIL
 vendor/lib/libsecril-client.so
 
-# RIL - from a14 - A145FXXS8CXJ2
+# RIL - pinned, taken from a different stock firmware than the rest
 vendor/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude.slsi.xml|c3f8ea3f6228f2d572081b0c0ae29a251de4350b
-vendor/lib64/libSemDataProps.so|86a95ebb35d80cc1ec2bdd0f80601787f1ef88ba
-vendor/lib64/libSemTelephonyProps.so|659466f18732155cbf308c14924135f2e65a3f48
-vendor/lib64/libsec-ril.so:vendor/lib64/libsec-ril-impl.so;FIX_SONAME|5f71c524cb5a34bb800c4340fd5cd6b6ad7841c8|3e41edce5a018156ffd13dba0fb3d901bba8eea6
+vendor/lib64/libVendorSemDataProps.so|baf149dc44f26dd9013dcb2115c0b8f1ecc0fe5a
+vendor/lib64/libVendorSemTelephonyProps.so|1eea2a9e7f09457a7f45e0018ba9fcda77fc2814
+vendor/lib64/libsec-ril.so:vendor/lib64/libsec-ril-impl.so;FIX_SONAME|c669744afe89a5bbb869b27e0a02e91b73f5b00e|ace62a2e1b9755ac29630d93e5363f8b6d959643
 vendor/lib64/libsemnativecarrierfeature.so|fd821eb580a1f57b60cc483169da891376cbbb12
 vendor/lib64/libsecril-client.so|cbde0c49fd7812229ef92cabec5d28e331a8cc13
 vendor/lib64/vendor.samsung.hardware.radio-V1-ndk.so|669709f8ff7d3435592c518ad0ba087f42b65606
