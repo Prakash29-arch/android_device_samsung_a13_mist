@@ -53,3 +53,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=samsung/a14nsxx/a14:15/AP3A.240905.015.A2/A145FXXSGDZK1:user/release-keys \
     DeviceProduct=a14nsxx \
     SystemName=a14nsxx
+
+# MistOS About phone specs (ro.mist.*)
+TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/system_ext.prop
