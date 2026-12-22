@@ -14,6 +14,8 @@ from extract_utils.fixups_lib import (
     lib_fixups_user_type,
 )
 import os
+import shutil
+import sys
 
 from extract_utils.main import (
     ExtractUtils,
@@ -147,4 +149,3 @@ if __name__ == '__main__':
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             with open(dst, 'wb') as fh:
                 fh.write(data)
-
