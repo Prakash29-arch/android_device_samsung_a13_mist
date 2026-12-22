@@ -55,7 +55,9 @@ PRODUCT_ODM_NAME := a13nsxx
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="a13nsxx-user 14 UP1A.231005.007 A135FXXSEEZB2 release-keys" \
-    BuildFingerprint=samsung/a13nsxx/a13:14/UP1A.231005.007/A135FXXSEEZB2:user/release-keys
+    BuildFingerprint=samsung/a13nsxx/a13:14/UP1A.231005.007/A135FXXSEEZB2:user/release-keys \
+    DeviceProduct=a13nsxx \
+    SystemName=a13nsxx
 
 # MistOS About phone specs (ro.mist.*)
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/system_ext.prop
