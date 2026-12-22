@@ -54,16 +54,13 @@ PRODUCT_VENDOR_NAME := a13nsxx
 PRODUCT_ODM_NAME := a13nsxx
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-<<<<<<< HEAD
-    BuildDesc="a13nsxx-user 17 CP2A.260605.016 A135FXXSEEZB2 release-keys" \
-    BuildFingerprint=samsung/a13nsxx/a13:17/CP2A.260605.016/A135FXXSEEZB2:user/release-keys
+    BuildDesc="a13nsxx-user 14 UP1A.231005.007 A135FXXSEEZB2 release-keys" \
+    BuildFingerprint=samsung/a13nsxx/a13:14/UP1A.231005.007/A135FXXSEEZB2:user/release-keys
 
-# MistOS About phone specs (ro.mist.*), set from init because make cannot carry spaces in values
+# MistOS About phone specs (ro.mist.*)
+TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/system_ext.prop
+
+# backuptool, the OTA updater-script extracts the install/ folder
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/configs/init/init.mist_props.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.mist_props.rc
-=======
-    BuildDesc="a14nsxx-user 15 AP3A.240905.015.A2 A145FXXSGDZK1 release-keys" \
-    BuildFingerprint=samsung/a14nsxx/a14:15/AP3A.240905.015.A2/A145FXXSGDZK1:user/release-keys \
-    DeviceProduct=a14nsxx \
-    SystemName=a14nsxx
->>>>>>> 1d5400208d2f7ffe9676c64cb5295da4143c64e8
+    vendor/lineage/prebuilt/common/bin/backuptool.sh:install/bin/backuptool.sh \
+    vendor/lineage/prebuilt/common/bin/backuptool.functions:install/bin/backuptool.functions
